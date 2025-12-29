@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "KAM AI - MVP Sniffer",
+  "version": "0.1",
+  "permissions": ["storage", "sidePanel"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*",
+    "https://claude.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "action": {
+    "default_title": "Open KAM AI Dashboard"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*"
+      ],
+      "js": ["sniffer.js"]
+    }
+  ]
+}
